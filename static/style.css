@@ -39,3 +39,27 @@
 .side-top .install-app{margin:12px 0 0}
 @media(max-width:750px){.side-top{padding-bottom:18px}}
 .offline-status{color:#315f9c;font-size:13px;font-weight:650;margin-bottom:9px;line-height:1.5}
+
+/* Mobile recall: keep definitions hidden until explicitly revealed. */
+.study[hidden],.study-card[hidden],#article[hidden]{display:none!important}
+.study{display:none}
+@media(max-width:750px){
+ .study{display:block;margin:0 auto;max-width:620px}
+ .study-mode{display:flex;gap:4px;padding:4px;background:#eef2f8;border-radius:14px;margin:0 0 20px}
+ .study-mode button{flex:1;min-height:44px;border:0;border-radius:10px;background:transparent;color:#576d86;font-weight:650;font-size:15px}
+ .study-mode button[aria-pressed=true]{background:#fff;color:#245db1;box-shadow:0 2px 8px #233b6410}
+ .study-card{border:1px solid #e0e9f6;border-radius:24px;padding:20px 18px 18px;background:linear-gradient(145deg,#f9fbff,#eef5ff);margin-bottom:30px;overflow:hidden;text-align:center}
+ .study-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#44658d;font-size:13px;font-weight:600;text-align:left}
+ .study-meta span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:#667b98}
+ .study-stage{min-height:clamp(210px,35dvh,360px);display:grid;place-items:center;position:relative;isolation:isolate;padding:24px 8px}
+ .study-orbit{position:absolute;width:min(76%,240px);aspect-ratio:1;border:1px solid #c8dbf7;border-radius:50%;background:radial-gradient(circle,#fff9 0%,#dceaff60 60%,transparent 72%);box-shadow:0 0 0 22px #e2edfb55,0 0 0 44px #e2edfb30;z-index:-1}
+ .study-term{font-weight:800;font-size:clamp(25px,7.2vw,40px);line-height:1.22;letter-spacing:-1px;color:#173968;word-break:keep-all;overflow-wrap:anywhere;max-width:100%;animation:atlas-float 5s ease-in-out infinite}
+ @keyframes atlas-float{0%,100%{transform:translateY(-7px)}50%{transform:translateY(7px)}}
+ .study-prompt{font-size:15px;color:#506682;margin:0 0 18px}
+ .study-reveal{width:100%;min-height:52px;background:#2466c8;color:white;border:0;border-radius:12px;font-weight:700;font-size:16px}
+ .study-reveal:active{background:#1e51a1}
+ .study-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+ .study-actions button{min-height:46px;background:#ffffffb8;border:1px solid #d5e2f6;border-radius:10px;color:#355d8a;font-weight:650;font-size:14px}
+ #article{scroll-margin-top:calc(var(--mobile-header) + 16px)}
+}
+@media(prefers-reduced-motion:reduce){.study-term{animation:none}}

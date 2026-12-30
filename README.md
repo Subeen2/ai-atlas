@@ -4,6 +4,7 @@
 
 - 분야별 목차, 검색, 저장한 개념 및 읽기 진행도
 - 개념도, 실무 예시, 기억할 점, 비전공자용 설명
+- 모바일 복습 모드: 떠다니는 용어를 보고 생각한 후 설명 보기, 이전·다음·무작위 선택
 - 모바일 대응, 홈 화면 설치(PWA)
 - 최초 온라인 접속에서 완전한 위키 스냅샷을 기기에 저장하고, 연결 시 새 스냅샷으로 자동 업데이트
 
@@ -28,7 +29,7 @@ python -m http.server 8080 --directory dist
 
 ```bash
 node scripts/build-static.mjs
-node --test tests/pwa.test.mjs
+node --test tests/pwa.test.mjs tests/study.test.mjs
 ```
 
 ## 내용 수정
@@ -41,6 +42,7 @@ node --test tests/pwa.test.mjs
 - `client/data.js`: 용어 데이터
 - `scripts/build-static.mjs`: 정적 빌드 및 검증
 - `tests/pwa.test.mjs`: 오프라인·업데이트 회귀 테스트
+- `tests/study.test.mjs`: 모바일 복습 모드 회귀 테스트
 - `worker/`, `paused/`, `client/app.js`: 보류 중인 API 기반 자동 용어 검색·생성 기능
 
 ## 오프라인 및 보안

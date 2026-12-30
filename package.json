@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-static.mjs",
-    "test": "node scripts/build-static.mjs && node --test tests/pwa.test.mjs",
+    "test": "node scripts/build-static.mjs && node --test tests/pwa.test.mjs tests/study.test.mjs",
     "build:worker": "node scripts/build.mjs",
     "test:worker": "node --test tests/worker.test.mjs"
   }
