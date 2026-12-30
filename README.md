@@ -18,6 +18,12 @@ python -m http.server 8080 --directory dist
 
 브라우저에서 `http://localhost:8080`을 엽니다. PWA 서비스 워커는 HTTPS 또는 localhost 환경에서 작동합니다.
 
+## 스마트폰 설치 방법
+
+아이폰은 Safari, 안드로이드는 Chrome에서 AI Atlas를 열고 아래 안내에 따라 홈 화면에 추가하세요.
+
+![아이폰 및 안드로이드 PWA 설치 방법](docs/images/mobile-install.webp)
+
 ## 테스트
 
 ```bash
