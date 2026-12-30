@@ -63,3 +63,36 @@
  #article{scroll-margin-top:calc(var(--mobile-header) + 16px)}
 }
 @media(prefers-reduced-motion:reduce){.study-term{animation:none}}
+
+.study-filters[hidden],.study-empty[hidden],.study-rating[hidden]{display:none!important}
+.study-rating{display:none}
+@media(max-width:750px){
+ .study-mode{margin-bottom:14px}
+ .study-filters{margin-bottom:16px}
+ .study-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #e1e8f2;border-radius:14px;background:#fff;margin-bottom:12px;padding:10px 0}
+ .study-stats>div{display:flex;flex-direction:column;align-items:center;gap:1px}
+ .study-stats>div+div{border-left:1px solid #e1e8f2}
+ .study-stats span{font-size:13px;color:#61728a}
+ .study-stats strong{font-size:23px;line-height:1.45;font-variant-numeric:tabular-nums;color:#476078}
+ .study-stats>div:first-child strong{color:#167548}
+ .study-stats>div:nth-child(2) strong{color:#bb591c}
+ .study-scope{display:flex;gap:8px}
+ .study-scope button{flex:1;min-height:44px;background:#fff;border:1px solid #e0e8f1;border-radius:10px;font-size:14px;font-weight:650;color:#536b87}
+ .study-scope button[aria-pressed=true]{background:#eaf2ff;color:#1f5bb3;border-color:#abc5ed}
+ .study-empty{padding:42px 18px;border:1px solid #e0e9f6;border-radius:20px;background:#f7faff;text-align:center}
+ .study-empty h2{font-size:21px;margin-bottom:10px}
+ .study-empty p{font-size:15px;color:#63758e}
+ .study-empty button{margin-top:12px;min-height:44px;padding:8px 20px;background:#2466c8;color:#fff;border:0;border-radius:10px;font-weight:650}
+ .study-stage{min-height:clamp(180px,29dvh,310px)}
+ .study-rating{display:block;padding:18px;border:1px solid #dfe8f4;border-radius:16px;background:#f7faff;margin:24px 0}
+ .study-rating p{color:#334d70;font-weight:650;text-align:center;margin-bottom:12px}
+ .rating-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .rating-buttons button,#rating-next{min-height:48px;border-radius:10px;font-size:15px;font-weight:700;background:#fff;border:1px solid #d8e3f1}
+ #rating-known{color:#167548;border-color:#a9d5bb}
+ #rating-unknown{color:#a54b13;border-color:#ecc4a0}
+ #rating-known[aria-pressed=true]{background:#167548;color:white;border-color:#167548}
+ #rating-unknown[aria-pressed=true]{background:#a54b13;color:white;border-color:#a54b13}
+ #rating-next{width:100%;margin-top:10px;color:#275b99}
+ .study-actions button:disabled,#rating-next:disabled{opacity:.45;cursor:default}
+ .study-active .prevnext{display:none}
+}
