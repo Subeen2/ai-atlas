@@ -96,3 +96,21 @@
  .study-actions button:disabled,#rating-next:disabled{opacity:.45;cursor:default}
  .study-active .prevnext{display:none}
 }
+
+/* Comparative diagrams are contained within the existing visual section. */
+.comparison-panel{margin-top:16px;border:1px solid #dfe7f2;border-radius:12px;overflow:hidden;background:#f7faff;padding:16px}
+.comparison-panel h3{font-size:16px;color:#304962;margin:0 0 12px}
+.comparison-header,.comparison-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1.5fr);gap:12px;align-items:start}
+.comparison-header{font-size:13px;color:#586d85;font-weight:650;padding:0 12px 8px}
+.comparison-row{padding:12px;background:#fff;border:1px solid #dbe5f2;border-radius:8px;margin:5px 0;line-height:1.55;font-size:14px;overflow-wrap:anywhere}
+.comparison-row a{color:#235fae;font-weight:750}
+.comparison-row span{color:#43566e}
+.comparison-row.selected{border-color:#8db4ed;background:#edf4ff}
+@media(max-width:750px){
+ .comparison-panel{padding:13px}
+ .comparison-header{display:none}
+ .comparison-row{grid-template-columns:1fr;gap:7px;padding:13px 12px}
+ .comparison-row span::before{display:block;color:#60738e;font-size:12px;font-weight:700}
+ .comparison-row span:nth-child(2)::before{content:'핵심 차이'}
+ .comparison-row span:nth-child(3)::before{content:'선택 기준'}
+}

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFile} from 'node:fs/promises';
 const code=await readFile('static/app.js','utf8');
-const data=await readFile('client/data.js','utf8');
+const data=await readFile('dist/data.js','utf8');
+const articleCount=vm.runInNewContext(data+';articles.length');
 function setup(mobile=true,storage=new Map()){
  const elements=new Map(), listeners={};
  const element=id=>{if(!elements.has(id)){const attrs={},classes=new Set();elements.set(id,{attrs,hidden:false,textContent:'',style:{},classList:{toggle(n,v){v?classes.add(n):classes.delete(n)},contains:n=>classes.has(n)},setAttribute(n,v){attrs[n]=v},addEventListener(){},querySelectorAll(){return []},querySelector(){return null},focus(){},scrollIntoView(){}})}return elements.get(id)};
@@ -61,4 +62,16 @@ test('empty unknown list stays empty, direct navigation restores full scope, des
  el('scope-unknown').onclick();assert.equal(el('study-empty').hidden,false);
  m.location.hash='bge';assert.equal(el('scope-all').attrs['aria-pressed'],'true');assert.equal(el('study-card').hidden,false);
  const d=setup(false);assert.equal(d.element('study-rating').hidden,true);d.element('rating-known').onclick();assert.equal(d.storage.has('atlas-study-ratings'),false);
+});
+test('all new terms integrate with existing study records and comparison panels',()=>{
+ const m=setup(true,new Map([['atlas-study-ratings',JSON.stringify({rag:'known','bge-reranker':'unknown'})]])),el=m.element;
+ assert.ok(articleCount>=241);assert.equal(el('count').textContent,articleCount);
+ assert.equal(el('known-count').textContent,1);
+ assert.equal(el('unknown-count').textContent,1);
+ assert.equal(el('unrated-count').textContent,articleCount-2);
+ el('scope-unknown').onclick();assert.equal(m.location.hash,'#bge-reranker');
+ assert.equal(el('article').hidden,true);
+ el('study-reveal').onclick();assert.equal(el('article').hidden,false);
+ assert.match(el('article').innerHTML,/comparison-panel/);assert.match(el('article').innerHTML,/Bi-Encoder/);assert.match(el('article').innerHTML,/Cross-Encoder/);
+ const desktop=setup(false);desktop.location.hash='hnsw';assert.match(desktop.element('article').innerHTML,/Flat Index/);assert.match(desktop.element('article').innerHTML,/IVF/);
 });
