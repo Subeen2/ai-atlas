@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS concepts (id TEXT PRIMARY KEY, name_key TEXT NOT NULL UNIQUE, article_json TEXT NOT NULL, created_at TEXT NOT NULL);

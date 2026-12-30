@@ -1,0 +1,11 @@
+{
+  "name": "ai-atlas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-static.mjs",
+    "test": "node scripts/build-static.mjs && node --test tests/pwa.test.mjs",
+    "build:worker": "node scripts/build.mjs",
+    "test:worker": "node --test tests/worker.test.mjs"
+  }
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI Atlas — 나만의 AI 위키</title><meta name="description" content="AI 엔지니어를 위한 한국어 개념 위키"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="header"><button class="mobile icon" id="menu" aria-label="목차 열기">☰</button><a class="brand" href="#rag"><span class="logo"><i></i><i></i><i></i><i></i></span>AI Atlas<span class="brand-divider"></span><span class="brand-sub">나만의 AI 위키</span></a><button id="search-open" class="search-trigger"><span class="magnify"></span>개념 검색 <kbd>Ctrl K</kbd></button><div class="header-right"><button id="bookmarks" class="header-link" aria-pressed="false">☆ <span>저장한 개념</span></button><span class="light">☀ <span>라이트</span></span></div></header>
+<div class="shell">
+<aside id="sidebar"><div class="side-top"><div class="side-kicker">AI KNOWLEDGE BASE</div><div class="side-title">개념 사전 <span id="count"></span></div><button id="discover-open" class="discover-open"><span>＋</span> 새 개념 추가</button></div><nav id="navigation" aria-label="분야별 목차"></nav><div class="side-bottom">나의 AI 엔지니어링 노트</div></aside>
+<main id="main"><article id="article"></article></main>
+<aside class="outline"><div class="outline-title">이 페이지에서</div><a href="#concept" data-scroll>개념 이해하기</a><a href="#visual" data-scroll>한눈에 보기</a><a href="#example" data-scroll>실무 예시</a><a href="#note" data-scroll>기억할 점</a><a href="#related" data-scroll>관련 개념</a><div class="outline-divider"></div><div class="completion"><span id="progress-label"></span><div class="progress-track"><div id="progress"></div></div><small>읽은 개념</small></div></aside>
+</div>
+<div id="overlay" hidden></div>
+<dialog id="search-dialog"><div class="search-box"><span class="magnify"></span><input id="q" placeholder="개념, 키워드 또는 분야 검색…" autocomplete="off"><button id="close" aria-label="닫기">Esc</button></div><div id="results"></div></dialog>
+<dialog id="discover-dialog" aria-labelledby="discover-title">
+ <div class="discover-head"><h2 id="discover-title">새로운 AI 개념 추가</h2><button id="discover-close" class="dialog-close" aria-label="닫기">×</button></div>
+ <form id="discover-form" class="discover-form">
+ <label for="term">검색할 AI 용어</label><input id="term" maxlength="120" placeholder="예: HNSW, FlashAttention" autocomplete="off">
+ <p class="field-help">비워두면 현재 위키에 없는 새로운 개념을 찾아요.</p>
+ <label for="category">분야</label><select id="category"><option value="">AI가 자동 분류</option></select>
+ <div class="discover-route"><span>웹 검색</span><i>›</i><span>설명·개념도</span><i>›</i><span>분류·저장</span></div>
+ <div id="discover-status" class="discover-status" role="status" aria-live="polite"></div>
+ <button type="submit" id="discover-submit" class="primary" disabled>웹 검색하고 추가</button>
+ <p class="field-help">개념 1개씩 조사합니다. API가 연결된 경우 사용료가 발생할 수 있어요.</p></form>
+</dialog>
+<script src="data.js"></script><script src="app.js"></script></body></html>

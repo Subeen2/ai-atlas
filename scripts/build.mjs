@@ -1,0 +1,12 @@
+import {readFile,writeFile,mkdir,rm,cp} from 'node:fs/promises';
+import vm from 'node:vm';
+const assets = {};
+for (const file of ['index.html','app.js','data.js','style.css']) assets['/'+file]=await readFile('client/'+file,'utf8');
+const base=vm.runInNewContext(assets['/data.js']+';({articles,groups})');
+await rm('dist',{recursive:true,force:true});
+await mkdir('dist/server',{recursive:true}); await mkdir('dist/.openai',{recursive:true});
+let code=await readFile('worker/index.js','utf8');
+await writeFile('dist/server/index.js','const ASSETS='+JSON.stringify(assets)+';\nconst BASE='+JSON.stringify(base.articles)+';\nconst GROUPS='+JSON.stringify(base.groups.map(g=>({title:g.title,en:g.en})))+';\n'+code);
+await cp('.openai/hosting.json','dist/.openai/hosting.json');
+await cp('drizzle','dist/drizzle',{recursive:true});
+console.log('Built Worker with '+base.articles.length+' concepts');
