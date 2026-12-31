@@ -26,3 +26,16 @@ test('Online authentication failure is not replaced by cached page',async()=>{co
 test('Auth and external URLs are not intercepted',()=>{const m=mock();assert.equal(fetchEvent(m,'https://atlas.test/signin-with-chatgpt'),undefined);assert.equal(fetchEvent(m,'https://other.test/'),undefined)});
 test('Offline cache status confirms every asset exists',async()=>{const m=mock();await lifecycle(m,'install');let result,p; m.handlers.message({data:{type:'ATLAS_OFFLINE_STATUS'},ports:[{postMessage(d){result=d}}],waitUntil(v){p=v}});await p;assert.equal(result.ready,true);assert.ok(result.release)});
 test('No offline snapshot yet shows a connection notice',async()=>{const m=mock({network:false});const res=await fetchEvent(m,BASE);assert.equal(res.status,503);assert.match(await res.text(),/먼저 인터넷에 연결해주세요/)});
+
+// GitHub Pages hosts project sites beneath /repository-name/, not at the origin root.
+test('Project Pages manifest and worker remain within the repository path',async()=>{
+ const manifest=JSON.parse(await readFile('dist/manifest.webmanifest','utf8'));
+ const page=new URL('https://subeen2.github.io/ai-atlas/');
+ for(const key of ['id','start_url','scope'])assert.equal(new URL(manifest[key],page).href,page.href);
+ for(const icon of manifest.icons)assert.ok(new URL(icon.src,page).href.startsWith(page.href));
+ for(const asset of Object.keys(keys))assert.ok(new URL(asset,page).href.startsWith(page.href));
+ const html=await readFile('dist/index.html','utf8');
+ for(const resource of html.matchAll(/(?:src|href)="(\.\/[^"#]+)"/g))assert.ok(new URL(resource[1],page).href.startsWith(page.href));
+ const pwa=await readFile('dist/pwa.js','utf8');
+ assert.ok(pwa.includes("register('./sw.js',{scope:'./'"));
+});
